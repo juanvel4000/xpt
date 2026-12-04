@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - add support for `pkgmakedeps` and `pkgcheckdeps`
 - add a `deps` command to `ebs.sh`
+- add opt-out documentation compression in `ebs.sh`
 
 ### Changed
 

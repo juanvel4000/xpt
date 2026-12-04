@@ -52,6 +52,43 @@ if [ "${1:-}" = "" ]; then
     exit 1
 fi
 
+compress_documentation() {
+    rm -f "$pkgdir/usr/share/info/dir"
+
+    for dir in "$pkgdir/usr/share/man" "$pkgdir/usr/share/info"; do
+        [ -d "$dir" ] || continue
+
+        find "$dir" -type f \
+            ! -name "*.gz" ! -name "*.bz2" ! -name "*.xz" ! -name "*.zst" -exec sh -c '
+            for f; do
+                gzip -n -9 -f "$f" || exit 1
+            done
+' sh {} + || return 1
+
+        find "$dir" -type l -exec sh -c '
+        for l; do
+            target="$(readlink "$l")"
+            case "$target" in
+                *.gz)
+                continue
+                ;;
+            esac
+
+            [ ! -e "$l" ] || continue
+
+            ln -sf "$target.gz" "${l%.gz}.gz"
+
+            case "$l" in
+                *.gz) ;;
+                *)
+                    rm -f "$l"
+                    ;;
+            esac
+        done
+' sh {} + || return 1
+    done
+}
+
 print_ebs_help() {
     printf "%s\n" 'the ebs build system'
     printf "%s\n\n" 'usage: ebs <command> [arguments]'
@@ -160,7 +197,7 @@ build_formula() {
     fi
 
     formula_script=${1:-ebs.formula}
-    output_file=${2:-ebs.auto}
+    output_file=${2:-}
 
     SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-0}
     export SOURCE_DATE_EPOCH
@@ -316,16 +353,22 @@ build_formula() {
         exit 1
     }
 
+    echo "> cleaning up the package"
     if [ "${EBS_NO_CLEAN_LIBTOOL:-0}" -ne 1 ]; then
-        echo "> cleaning libtool files"
+        echo ">> cleaning libtool files"
         find "$pkgdir" -name '*.la' -exec rm -f {} +
+    fi
+
+    if [ "${EBS_NO_COMPRESS_DOCS:-0}" -ne 1 ]; then
+        echo ">> compressing manual and info pages"
+        compress_documentation || exit 1
     fi
 
     createTreefile "$pkgdir"
 
     echo "> compressing the package"
 
-    if [ -z "${2:-}" ]; then
+    if [ -z "$output_file" ]; then
         output_file="$pkgname-$pkgver.xpt"
     fi
 
