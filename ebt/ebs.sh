@@ -58,6 +58,7 @@ print_ebs_help() {
     printf "%s\n\n" 'build .xpt packages from ebs formulae'
     printf "%s\n" 'commands:'
     printf " %-10s %s\n" 'build' 'build from an ebs formula'
+    printf " %-10s %s\n" 'deps' 'print formula dependencies'
     printf " %-10s %s\n" 'help' 'show this message'
     printf "\n%s\n" 'view ebs(1) for more information on the available commands,'
     printf "%s\n" 'and ebs(5) for more information on the formula format.'
@@ -82,7 +83,7 @@ createTreefile() {
     if [ -n "$tmpd" ] && [ -f "$tmpd" ]; then
         mv "$tmpd" "$dir/xpt.manifest"
     fi
-    echo "successfully created a treefile for $dir"
+    echo "> successfully created a treefile for $dir"
 }
 
 extract_source() {
@@ -115,7 +116,7 @@ extract_source() {
                 echo "! unzip not found" >&2
                 exit 1
             }
-            unzip "$archive" -d "$builddir"
+            unzip -q "$archive" -d "$builddir"
             return
             ;;
         *)
@@ -316,6 +317,7 @@ build_formula() {
     }
 
     if [ "${EBS_NO_CLEAN_LIBTOOL:-0}" -ne 1 ]; then
+        echo "> cleaning libtool files"
         find "$pkgdir" -name '*.la' -exec rm -f {} +
     fi
 
@@ -359,6 +361,38 @@ EOF
     echo "> $output_path is ready."
 }
 
+print_dependencies() {
+    formula_path="${1:-./ebs.formula}"
+
+    case "$formula_path" in
+    /*)
+        ;;
+    *)
+        formula_path="$(pwd)/$formula_path"
+        ;;
+    esac
+
+    [ -f "$formula_path" ] || {
+        echo "! formula $formula_path does not exist" >&2
+        exit 1
+    }
+
+    formuladir="$(cd "$(dirname "$formula_path")" && pwd)"
+    filesdir="$formuladir/files"
+
+    export formuladir filesdir
+
+    pkgdeps=
+    pkgmakedeps=
+    pkgcheckdeps=
+    . "$formula_path"
+
+    printf 'runtime: %s\n' "$pkgdeps" | tr ', ' ' '
+    printf 'build: %s\n' "$pkgmakedeps" | tr ', ' ' '
+    printf 'check: %s\n' "$pkgcheckdeps" | tr ', ' ' '
+
+}
+
 case "${1:-}" in
 help)
     print_ebs_help
@@ -367,6 +401,10 @@ help)
 
 build)
     build_formula "${2:-./ebs.formula}" "${3:-}"
+    ;;
+
+deps)
+    print_dependencies "${2:-}"
     ;;
 
 *)

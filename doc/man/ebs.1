@@ -1,4 +1,4 @@
-.Dd August 7, 2026
+.Dd December 4, 2026
 .Dt EBS 1
 .Os
 .Sh NAME
@@ -21,14 +21,16 @@ is part of ebt build tools
 .Pq Nm ebt .
 .Sh COMMANDS
 .Bl -tag -width Ds
-.It Cm help
-print usage information to the screen.
 .It Cm build
 build an
 .Xr xpt 8
 package from a
 .Xr ebs 5
 formula.
+.It Cm deps
+print dependencies required by a formula.
+.It Cm help
+print usage information to the screen.
 .El
 .Sh SEE ALSO
 .Xr mkfhs 1 ,

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- add support for `pkgmakedeps` and `pkgcheckdeps`
+- add a `deps` command to `ebs.sh`
+
 ### Changed
 
 - do not print a table when stdin is not a tty in `database.c`

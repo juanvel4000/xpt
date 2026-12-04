@@ -1,4 +1,4 @@
-.Dd October 18, 2026
+.Dd December 4, 2026
 .Dt EBS 5
 .Os
 .Sh NAME
@@ -33,6 +33,11 @@ optionally, a formula can also define the following attributes
 .Bl -tag -width Ds
 .It Va pkgdeps
 comma-separated list of runtime package dependencies.
+.It Va pkgmakedeps
+comma-separated list of build-time dependencies.
+.It Va pkgcheckdeps
+comma-separated list of build dependencies to run the test suite, aside from
+.Va pkgmakedeps .
 .It Va pkgsrc
 a URL to a downloadable source.
 .Nm
