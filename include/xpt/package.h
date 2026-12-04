@@ -57,10 +57,11 @@ int xpt_package_install_from_repo(const char *name, const char *destdir,
  * list all packages
  *
  * @param destdir the root directory to read from
+ * @param table whether to print the list in a table-like output
  *
  * @return XPT_EX_*
  */
-int xpt_package_list(const char *destdir);
+int xpt_package_list(const char *destdir, int table);
 
 /**
  * print information about a package

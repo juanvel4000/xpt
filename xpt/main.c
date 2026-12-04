@@ -2,6 +2,7 @@
 #include <internal/colorize.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <xpt/info.h>
 #include <xpt/lock.h>
@@ -107,6 +108,11 @@ int main(int argc, char **argv)
     const char *pkgname = NULL;
     const char *netpkg = NULL;
     char *version = NULL;
+
+    if (argc == 2 && strcmp(argv[1], "cook") == 0) {
+        xpt_print_ok("xpt has burger cooking habilities\n");
+        return EXIT_SUCCESS;
+    }
 
     while ((opt = getopt(argc, argv, "VBQstlhirqgf:p:n:d:")) != -1) {
         switch (opt) {
@@ -225,7 +231,7 @@ int main(int argc, char **argv)
         free(version);
         return XPT_EX_OK;
     case ACTION_LIST:
-        return xpt_package_list(destdir);
+        return xpt_package_list(destdir, isatty(STDIN_FILENO));
     case ACTION_TREE:
         if (pkgname == NULL) {
             xpt_print_err("specify a package with -p <pkg>\n");

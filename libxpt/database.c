@@ -252,7 +252,7 @@ int database_delete(const char *package, const char *destdir)
     return 0;
 }
 
-int xpt_package_list(const char *destdir)
+int xpt_package_list(const char *destdir, int table)
 {
     sqlite3 *conn;
     sqlite3_stmt *stmt;
@@ -272,20 +272,35 @@ int xpt_package_list(const char *destdir)
         return XPT_EX_IOERR;
     }
 
-    printf("%-20s %s\n", "PACKAGE", "VERSION");
-    printf("------------------------------\n");
+    if (table) {
+        printf("%-20s %s\n", "PACKAGE", "VERSION");
+        puts("------------------------------");
+    }
+
     pkgcount = 0;
 
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         name = sqlite3_column_text(stmt, 0);
         version = sqlite3_column_text(stmt, 1);
-        printf(" %-20s %s\n", name, version);
+
+        if (table) {
+            printf(" %-20s %s\n", name, version);
+        } else {
+            printf("%s@%s\n", name, version);
+        }
+
         pkgcount++;
     }
 
     sqlite3_finalize(stmt);
     sqlite3_close(conn);
-    xpt_print_info("%d packages installed\n", pkgcount);
+
+    if (table) {
+        xpt_print_info("%d packages installed\n", pkgcount);
+    } else {
+        printf("total %d\n", pkgcount);
+    }
+
     return XPT_EX_OK;
 }
 
