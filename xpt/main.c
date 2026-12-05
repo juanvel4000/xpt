@@ -110,7 +110,7 @@ int main(int argc, char **argv)
     char *version = NULL;
 
     if (argc == 2 && strcmp(argv[1], "cook") == 0) {
-        xpt_print_ok("xpt has burger cooking habilities\n");
+        xpt_print_ok("xpt has burger cooking abilities\n");
         return EXIT_SUCCESS;
     }
 

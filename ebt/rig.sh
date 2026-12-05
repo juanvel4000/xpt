@@ -21,7 +21,7 @@ qprint() {
     fi
 }
 
-while getopts "hqru:d:o:" opt; do
+while getopts "fhqru:d:o:" opt; do
     case "$opt" in
     q)
         quiet="true"
