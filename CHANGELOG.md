@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- support commands in `ecw.sh`
+
 ### Fixed
 
 - fix `-f` flag in `rig.sh`

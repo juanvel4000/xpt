@@ -40,80 +40,62 @@ mount_all() {
     mount -t tmpfs tmpfs "$1/run"
     mount -t proc proc "$1/proc"
 
-    [ -d "/sys/firmware/efi/efivars" ] && {
+    if [ -d "/sys/firmware/efi/efivars" ]; then
         mkdir -p "$1/sys/firmware/efi/efivars"
         mount -t efivarfs efivarfs "$1/sys/firmware/efi/efivars"
-    }
+    fi
+
 }
 do_chroot() {
-    [ -d "$1" ] || mkdir -p "$1"
-
-    ecw_shell="${2:-/bin/sh}"
-
-    [ -f "$1/$ecw_shell" ] || {
-        echo "! '$1/${ecw_shell#/}' does not exist" >&2
-        exit 1
-    }
-
     chroot_dir="$1"
-    trap 'unmount_all "$chroot_dir"' EXIT
+    shift
+
+    trap 'rc=$?; unmount_all "$chroot_dir"; exit "$rc"' EXIT
     trap 'exit 1' HUP INT TERM
 
-    mount_all "$1"
+    mount_all "$chroot_dir"
 
-    chroot "$1" "$ecw_shell"
+    chroot "$chroot_dir" "$@"
 }
 
-[ -n "$1" ] || {
-    echo "usage: ecw [command] <chroot>"
+[ -n "${1:-}" ] || {
+    echo "usage: ecw chroot [cmd [args ...]]" >&2
     exit 1
 }
 
-case "${1:-}" in
-*)
-    [ "$(id -u)" -ne 0 ] && {
-        echo "! run as root" >&2
-        exit 1
-    }
+[ "$(id -u)" -eq 0 ] || {
+    echo "! run as root" >&2
+    exit 1
+}
 
-    [ -n "${1:-}" ] || {
-        echo "usage: ecw chroot [shell]" >&2
-        exit 1
-    }
+dir="$1"
+shift
 
-    [ -d "$1" ] || {
-        echo "'$1' does not exist" >&2
-        exit 1
-    }
+[ -d "$dir" ] || {
+    echo "! '$dir' does not exist" >&2
+    exit 1
+}
 
-    if [ -z "${2:-}" ]; then
-        for shell in \
-            /bin/sh /usr/bin/sh /bin/bash /usr/bin/bash \
-            /bin/dash /usr/bin/dash /bin/zsh /usr/bin/zsh \
-            /bin/fish /usr/bin/fish /bin/ksh /usr/bin/ksh \
-            /bin/csh /usr/bin/csh /bin/tcsh /usr/bin/tcsh \
-            /bin/ash /usr/bin/ash /bin/busybox /usr/bin/busybox \
-            /bin/mksh /usr/bin/mksh /bin/yash /usr/bin/yash \
-            /bin/elvish /usr/bin/elvish /bin/xonsh /usr/bin/xonsh \
-            /bin/rc /usr/bin/rc /bin/shush /usr/bin/shush; do
-            if [ -f "$1/$shell" ]; then
-                ecw_shell="$shell"
-                break
-            fi
-        done
-
-        [ -n "${ecw_shell:-}" ] || {
-            echo "! no shell found in '$2'" >&2
-            exit 1
-        }
-    else
-        if [ -f "$1/$2" ]; then
-            ecw_shell="$2"
-        else
-            echo "! shell '$2' not found in '$1'" >&2
-            exit 1
+if [ "$#" -eq 0 ]; then
+    for shell in \
+        /bin/sh /usr/bin/sh /bin/bash /usr/bin/bash \
+        /bin/dash /usr/bin/dash /bin/zsh /usr/bin/zsh \
+        /bin/fish /usr/bin/fish /bin/ksh /usr/bin/ksh \
+        /bin/csh /usr/bin/csh /bin/tcsh /usr/bin/tcsh \
+        /bin/ash /usr/bin/ash /bin/busybox /usr/bin/busybox \
+        /bin/mksh /usr/bin/mksh /bin/yash /usr/bin/yash \
+        /bin/elvish /usr/bin/elvish /bin/xonsh /usr/bin/xonsh \
+        /bin/rc /usr/bin/rc /bin/shush /usr/bin/shush; do
+        if [ -f "$dir/$shell" ]; then
+            set -- "$shell"
+            break
         fi
-    fi
-    do_chroot "$1" "$ecw_shell"
-    ;;
-esac
+    done
+
+    [ "$#" -gt 0 ] || {
+        echo "! no shell found in '$dir'" >&2
+        exit 1
+    }
+fi
+
+do_chroot "$dir" "$@"
