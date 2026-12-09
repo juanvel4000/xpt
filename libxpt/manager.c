@@ -69,9 +69,6 @@ static void run_pending_triggers(const char *destdir, int log)
 static int install_one(const char *file, const char *destdir, int log,
                        int netinstall_deps)
 {
-#if XPT_DISABLE_NETWORKING
-    netinstall_deps = 0;
-#endif
     int ret;
     char tmp_manifest[] = "/tmp/xpt-manifest-XXXXXX";
     char tmp_tree[] = "/tmp/xpt-tree-XXXXXX";
@@ -80,6 +77,10 @@ static int install_one(const char *file, const char *destdir, int log,
     size_t i;
     char *owner;
     char answer;
+
+#if XPT_DISABLE_NETWORKING
+    netinstall_deps = 0;
+#endif
 
     if (!is_file(file)) {
         xpt_print_err("%s not found\n", file);
@@ -93,12 +94,6 @@ static int install_one(const char *file, const char *destdir, int log,
     }
 
     if (extract_member(file, "xpt.tree", tmp_tree) != 0) {
-        ret = XPT_EX_DATAERR;
-        goto out;
-    }
-
-    if (preflight_payload(file, destdir) != 0) {
-        fprintf(stderr, "could not extract %s\n", file);
         ret = XPT_EX_DATAERR;
         goto out;
     }
@@ -136,8 +131,8 @@ static int install_one(const char *file, const char *destdir, int log,
         if (owner == NULL)
             continue;
 
-        printf("%s provides %s\n", owner, pi->provides[i]);
-        printf("do you want to replace %s with %s? [y/N]: ", owner, pi->name);
+        xpt_print_err("%s provides '%s'\n", owner, pi->provides[i]);
+        printf("replace %s with %s? [y/N]: ", owner, pi->name);
 
         if (scanf(" %c", &answer) != 1 || (answer != 'y' && answer != 'Y')) {
             fprintf(stderr, "could not install %s\n", pi->name);
@@ -156,6 +151,12 @@ static int install_one(const char *file, const char *destdir, int log,
         }
 
         free(owner);
+    }
+
+    if (preflight_payload(file, destdir) != 0) {
+        fprintf(stderr, "could not extract %s\n", file);
+        ret = XPT_EX_DATAERR;
+        goto out;
     }
 
     if (extract_payload(file, destdir) != 0) {
