@@ -17,6 +17,14 @@ mount_bind() {
     }
 }
 
+resolv_conf() {
+    if [ ! -f "$1/etc/resolv.conf" ]; then
+            mkdir -p "$1/etc"
+            echo "nameserver 1.1.1.1" >"$1/etc/resolv.conf"
+        fi
+    fi
+}
+
 unmount() {
     umount -R "$1" || {
         echo "! error unmounting '/$(basename "$1")'" >&2
@@ -44,8 +52,8 @@ mount_all() {
         mkdir -p "$1/sys/firmware/efi/efivars"
         mount -t efivarfs efivarfs "$1/sys/firmware/efi/efivars"
     fi
-
 }
+
 do_chroot() {
     chroot_dir="$1"
     shift
@@ -98,4 +106,5 @@ if [ "$#" -eq 0 ]; then
     }
 fi
 
+resolv_conf "$dir"
 do_chroot "$dir" "$@"

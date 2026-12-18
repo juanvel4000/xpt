@@ -65,10 +65,6 @@ install_data(
     install_dir: get_option('datadir') / 'doc' / 'xpt',
 )
 
-if get_option('shell_completions').enabled()
-    subdir('completions')
-endif
-
 if not get_option('doxygen').disabled()
     doxygen = find_program(
         'doxygen',

@@ -47,23 +47,22 @@ build-time dependencies include
 
 xpt exposes several meson build-time options
 
-| option              | type    | default    | description                                                                      |
-| ------------------- | ------- | ---------- | -------------------------------------------------------------------------------- |
-| `static`            | boolean | `false`    | build a statically linked xpt executable, requires static dependencies available |
-| `networking`        | feature | `enabled`  | build libxpt with `libfetch` networking support                                  |
-| `ebt`               | feature | `enabled`  | install the ebt build system                                                     |
-| `doc`               | feature | `enabled`  | documentation                                                                    |
-| `ebt_only`          | feature | `disabled` | only install ebt                                                                 |
-| `tests`             | feature | `enabled`  | enable the test suite                                                            |
-| `doxygen`           | feature | `auto`     | generate API documentation with doxygen                                          |
-| `shell_completions` | feature | `enabled`  | install shell completions                                                        |
+| option       | type    | default    | description                                                                      |
+| ------------ | ------- | ---------- | -------------------------------------------------------------------------------- |
+| `static`     | boolean | `false`    | build a statically linked xpt executable, requires static dependencies available |
+| `networking` | feature | `enabled`  | build libxpt with `libfetch` networking support                                  |
+| `ebt`        | feature | `enabled`  | install the ebt build system                                                     |
+| `doc`        | feature | `enabled`  | documentation                                                                    |
+| `ebt_only`   | feature | `disabled` | only install ebt                                                                 |
+| `tests`      | feature | `enabled`  | enable the test suite                                                            |
+| `doxygen`    | feature | `auto`     | generate API documentation with doxygen                                          |
 
 > set with, e.g.:
 >
 > ```sh
 > meson setup build -Dstatic=true -Dnetworking=disabled \
 >     -Debt=enabled -Ddoc=enabled -Debt_only=disabled \
->     -Dtests=enabled -Ddoxygen=disabled -Dshell_completions=enabled
+>     -Dtests=enabled -Ddoxygen=disabled
 > ```
 
 ### testing
