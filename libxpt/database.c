@@ -260,6 +260,7 @@ int xpt_package_list(const char *destdir, int table)
     int pkgcount;
     const unsigned char *name;
     const unsigned char *version;
+    const char *packages_word = "packages";
 
     conn = open_db(destdir);
     if (!conn)
@@ -296,7 +297,9 @@ int xpt_package_list(const char *destdir, int table)
     sqlite3_close(conn);
 
     if (table) {
-        xpt_print_info("%d packages installed\n", pkgcount);
+        if (pkgcount == 1)
+            packages_word = "package";
+        xpt_print_info("%d %s installed\n", pkgcount, packages_word);
     } else {
         printf("total %d\n", pkgcount);
     }

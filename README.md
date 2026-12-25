@@ -154,6 +154,18 @@ e.g.:
 xpt sync
 ```
 
+### `xpt list [-d destdir]`
+
+list packages installed in `destdir`.
+
+if `destdir` is none, defaults to `/`.
+
+e.g.:
+
+```sh
+xpt list
+```
+
 ## documentation
 
 manpages are installed when documentation is enabled at build time

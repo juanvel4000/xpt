@@ -1,6 +1,7 @@
 #include "config.h"
 #include <cmd/help.h>
 #include <cmd/install.h>
+#include <cmd/list.h>
 #include <cmd/remove.h>
 #include <cmd/show.h>
 #include <cmd/sync.h>
@@ -30,6 +31,8 @@ int main(int argc, char **argv)
         return cmd_sync(argc - 1, argv + 1);
     } else if (strcmp(argv[1], "help") == 0) {
         return cmd_help(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "list") == 0) {
+        return cmd_list(argc - 1, argv + 1);
     } else if (strcmp(argv[1], "-V") == 0) {
         printf("xpt %s (%s)\n", XPT_VERSION, XPT_ARCH);
         return XPT_EX_OK;
