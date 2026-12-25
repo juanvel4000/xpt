@@ -3,79 +3,35 @@
 .Os
 .Sh NAME
 .Nm xpt
-.Nd package manager utility
+.Nd package-management utility
 .Sh SYNOPSIS
 .Nm
-.Fl V | Fl i | Fl g | Fl h | Fl r | Fl l | Fl t | Fl s | Fl B | Fl Q
-.Op Fl f Ar file | Fl p Ar package | Fl n Ar net-package
-.Op Fl q
-.Op Fl d Ar dir
+.Op Ar command Op Ar args ...
 .Sh DESCRIPTION
 .Nm
 is a package-management utility designed to install, remove and administer
 .Pa .xpt
 packages.
+.Pp
+.Nm
+also serves as a frontend to the
+.Xr libxpt 3
+library.
 .Sh COMMANDS
 .Bl -tag -width Ds
-.It Fl V
-show the current
-.Nm
-version.
-.It Fl i
-install a package, specified by one of the package reference flags.
-.It Fl g
-get the version of an installed package.
-.It Fl h
-show the help message.
-.It Fl r
-remove an installed package.
-.It Fl l
-list the installed packages.
-.It Fl t
-show the files used by a package.
-.It Fl s
-download the repository indexes.
-.It Fl B
-print the libxpt build info
-.It Fl Q
-query a package
+.It Ar install
+install a package, either from the network repositories or from a local file.
+.It Ar remove
+uninstall a package from the system, removing its entries from the
+package database and its files from the filesystem.
+.It Ar show
+show information about a package, that is metadata or a list
+of installed files
+.It Ar help
+show a help message.
+.It Ar sync
+synchronize the network repositories.
 .El
-.Sh OPTIONS
-.Bl -tag -width Ds
-.It Fl f
-specify a
-.Pa .xpt
-package file.
-.It Fl p
-specify an installed package name.
-.It Fl d
-specify a destination directory for the operations.
-.It Fl n
-specify a package from one of the repositories.
-.It Fl q
-make the output of most operations quiet (doesn't hide errors).
-.El
-.Sh EXAMPLES
-.Ss display package information
-display information about an installed package:
-.Bd -literal -offset indent
-xpt -Qp hello
-.Ed
-.Ss install a package
-install a package archive:
-.Bd -literal -offset indent
-xpt -if ./hello-0.1.3.xpt
-.Ed
-.Ss uninstall a package
-uninstall a package from the system:
-.Bd -literal -offset indent
-xpt -rp hello
-.Ed
-.Ss get a package version
-get the version of an installed package
-.Bd -literal -offset indent
-xpt -gp hello
-.Ed
 .Sh SEE ALSO
 .Xr ebs 1 ,
 .Xr mkfhs 1 ,

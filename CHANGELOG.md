@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- describe the new `xpt(8)` command architecture in `README.md`
+- describe the new `xpt(8)` command architecture in `README.md` and `xpt.8`
 
 ### Changed
 
