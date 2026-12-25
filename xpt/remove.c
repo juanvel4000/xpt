@@ -1,7 +1,7 @@
-#include "xpt/lock.h"
 #include <stdio.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <xpt/lock.h>
 #include <xpt/package.h>
 #include <xpt/status.h>
 

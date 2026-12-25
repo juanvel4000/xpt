@@ -168,7 +168,7 @@ xpt list
 
 ## documentation
 
-manpages are installed when documentation is enabled at build time
+manual pages are installed when documentation is enabled at build time
 
 | manpage           | describes                          |
 | ----------------- | ---------------------------------- |

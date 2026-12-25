@@ -53,8 +53,8 @@ int cmd_install(int argc, char **argv)
     for (i = 0; i < argc; i++) {
         if (stat(argv[i], &st) != 0 || !S_ISREG(st.st_mode)) {
 
-#ifndef XPT_DISABLE_NETWORKING
-            err = xpt_package_install_from_repo(argv[i], destdir, log, deps);
+#if !XPT_DISABLE_NETWORKING
+            err = xpt_package_install_from_repo(argv[i], destdir, log);
 #else
             xpt_print_err("%s: %s\n", argv[i], strerror(ENOENT));
             err = XPT_EX_NOINPUT;
