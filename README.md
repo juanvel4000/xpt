@@ -25,13 +25,13 @@ meson install -C build --strip
 
 ## dependencies
 
-build-time dependencies include
+build-time dependencies include:
 
 - meson
 - a meson backend (e.g. ninja)
 - libc
-- a C compiler
-- pkg-config
+- a C compiler (e.g. `gcc`)
+- pkgconf
 - sqlite3
 - libarchive (with zstd and tar support)
 - zstd
@@ -216,6 +216,6 @@ xpt is in active development. while functional, it is **not yet production-ready
 
 ## license
 
-[BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html), see [LICENSE](LICENSE).
+[BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html), see [LICENSE](./LICENSE).
 
-> third-party source is specified in [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
+> third-party source is specified in [THIRD-PARTY-LICENSES](./THIRD-PARTY-LICENSES).

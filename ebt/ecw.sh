@@ -19,10 +19,10 @@ mount_bind() {
 
 resolv_conf() {
     if [ ! -f "$1/etc/resolv.conf" ]; then
-            mkdir -p "$1/etc"
-            echo "nameserver 1.1.1.1" >"$1/etc/resolv.conf"
-        fi
+        mkdir -p "$1/etc"
+        echo "nameserver 1.1.1.1" >"$1/etc/resolv.conf"
     fi
+
 }
 
 unmount() {

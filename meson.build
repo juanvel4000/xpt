@@ -35,20 +35,25 @@ if ebt_only.disabled()
     if networking.enabled()
         subdir('libfetch')
     endif
+
     if libxpt.enabled()
         subdir('libxpt')
         subdir('include')
     endif
+
     if xpt.enabled()
         subdir('xpt')
     endif
 endif
+
 if doc.enabled()
     subdir('doc')
 endif
+
 if ebt.enabled()
     subdir('ebt')
 endif
+
 if tests.enabled()
     subdir('tests')
 endif

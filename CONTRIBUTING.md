@@ -52,4 +52,4 @@ git send-email --to=~juanvel400/xpt-devel@lists.sr.ht origin/main..HEAD
 
 ## license
 
-by contributing, you agree your changes are licensed under BSD-3-Clause, matching the rest of the project (see [LICENSE](LICENSE)).
+by contributing, you agree your changes are licensed under BSD-3-Clause, matching the rest of the project (see [LICENSE](./LICENSE)).

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - support commands in `ecw.sh`
+- replace `#define ... @...@` with `#mesondefine ...` in `config.h.in`
 
 ### Fixed
 
