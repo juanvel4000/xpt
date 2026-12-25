@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - fix `-f` flag in `rig.sh`
 - fix preflight extraction and package replacement ordering in `manager.c`
+- replace `Aq` macros with `Mt` in manual pages
+- remove `LICENSE` sections from manual pages
 
 ### Removed
 

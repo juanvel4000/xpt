@@ -44,7 +44,8 @@ mkdir -p "$ROOTFS/boot" "$ROOTFS/dev" "$ROOTFS/etc" "$ROOTFS/etc/opt" \
     "$ROOTFS/var/spool" "$ROOTFS/var/tmp" "$ROOTFS/var/local" \
     "$ROOTFS/var/local/cache" "$ROOTFS/var/local/lib" \
     "$ROOTFS/usr/local/src" "$ROOTFS/var/lib/misc" \
-    "$ROOTFS/usr/local/man" "$ROOTFS/usr/local/lib"
+    "$ROOTFS/usr/local/man" "$ROOTFS/usr/local/lib" \
+    "$ROOTFS/run/user"
 
 [ -e "$ROOTFS/var/run" ] || [ -L "$ROOTFS/var/run" ] || ln -s ../run "$ROOTFS/var/run"
 
@@ -57,7 +58,7 @@ echo "> linking sbin, bin and lib to usr"
 )
 
 echo "> setting permissions"
-chmod 1777 "$ROOTFS/tmp" "$ROOTFS/var/tmp"
+chmod 1777 "$ROOTFS/tmp" "$ROOTFS/var/tmp" "$ROOTFS/run/user"
 chmod 0700 "$ROOTFS/root"
 
 echo "> successfully created a filesystem tree in $ROOTFS"
