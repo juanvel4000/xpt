@@ -1,19 +1,16 @@
-xpt_sources = files(
-    'main.c',
-)
-
 xpt_link_args = []
 if get_option('static')
-    xpt_link_args += ['-static']
+  xpt_link_args += ['-static']
 endif
 
-executable(
-    'xpt',
-    xpt_sources,
-    dependencies: libxpt_dep,
-    c_args: xpt_c_args,
-    link_args: xpt_link_args,
-    install: true,
-)
-
 install_emptydir(join_paths(get_option('sysconfdir'), 'xpt.d'))
+
+executable(
+  'xpt',
+  files('help.c', 'install.c', 'remove.c', 'show.c', 'sync.c', 'xpt.c'),
+  link_args: xpt_link_args,
+  c_args: xpt_c_args,
+  dependencies: libxpt_dep,
+  include_directories: inc,
+  install: true,
+)

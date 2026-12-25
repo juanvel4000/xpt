@@ -1,0 +1,40 @@
+#include "config.h"
+#include <cmd/help.h>
+#include <cmd/install.h>
+#include <cmd/remove.h>
+#include <cmd/show.h>
+#include <cmd/sync.h>
+#include <stdio.h>
+#include <string.h>
+#include <xpt/status.h>
+
+static void usage(void)
+{
+    fprintf(stderr, "usage: xpt [command [args ...]]\n");
+}
+
+int main(int argc, char **argv)
+{
+    if (argc <= 1) {
+        usage();
+        return XPT_EX_USAGE;
+    }
+
+    if (strcmp(argv[1], "install") == 0) {
+        return cmd_install(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "remove") == 0) {
+        return cmd_remove(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "show") == 0) {
+        return cmd_show(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "sync") == 0) {
+        return cmd_sync(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "help") == 0) {
+        return cmd_help(argc - 1, argv + 1);
+    } else if (strcmp(argv[1], "-V") == 0) {
+        printf("xpt %s (%s)\n", XPT_VERSION, XPT_ARCH);
+        return XPT_EX_OK;
+    } else {
+        usage();
+        return XPT_EX_USAGE;
+    }
+}
