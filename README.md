@@ -88,58 +88,70 @@ meson install -C build
 
 ## usage
 
+xpt uses subcommands that reflect each available capability.
+
+### `xpt install [-qn] [-d destdir] package ...`
+
+install `package`s to `destdir`.
+
+if `destdir` is none, defaults to `/`.
+
+e.g.:
+
+```sh
+xpt install foo libfoo -q
+```
+
+| flag | means                            |
+| ---- | -------------------------------- |
+| `-n` | do not install dependencies      |
+| `-q` | supress all output except errors |
+
+### `xpt remove [-q] [-d destdir] package ...`
+
+uninstall `package`s from `destdir`.
+
+if `destdir` is none, defaults to `/`.
+
+e.g.:
+
+```sh
+xpt remove foo libfoo -q
+```
+
+| flag | means                            |
+| ---- | -------------------------------- |
+| `-q` | supress all output except errors |
+
+### `xpt show [-Vf] [-d destdir] package ...`
+
+describe `package`s from `destdir`.
+
+if `destdir` is none, defaults to `/`.
+
+e.g.:
+
+```sh
+xpt show foo libfoo -f
+```
+
+| flag | means                                    |
+| ---- | ---------------------------------------- |
+| `-V` | only show the package's version and name |
+| `-f` | list installed files                     |
+
 xpt uses a unique verb-item argument system, lacking GNU-style long-options completely.
 
-### items
+### `xpt sync [-d destdir]`
 
-| item        | represents                             |
-| ----------- | -------------------------------------- |
-| `-f <file>` | a file package                         |
-| `-p <pkg>`  | an installed package                   |
-| `-n <pkg>`  | a network package                      |
-| `-d <dir>`  | a target root directory (default: `/`) |
+refresh `destdir`'s package repositories.
 
-### verbs
+if `destdir` is none, defaults to `/`.
 
-| verb | description                               | supports items   |
-| ---- | ----------------------------------------- | ---------------- |
-| `-V` | show the xpt version                      | —                |
-| `-i` | install a package                         | `-d`, `-f`, `-n` |
-| `-g` | get the version of an installed package   | `-d`             |
-| `-h` | show the help message                     | —                |
-| `-r` | remove a package                          | `-d`, `-p`       |
-| `-l` | list the packages installed in the system | `-d`             |
-| `-t` | show the files used by a package          | `-d`, `-p`       |
-| `-s` | download the repository indexes           | `-d`             |
-| `-Q` | query a package                           | `-d`, `-n`, `-p` |
-| `-B` | print the libxpt build info               | —                |
-
-### examples
-
-examples use a package called `hello`, as shown in `doc/examples/ebs.formula` and `doc/examples/xpt.manifest`.
-
-#### install a local package
-
-uses `install` (`-i`) and `file package` (`-f`)
+e.g.:
 
 ```sh
-xpt -if hello-0.1.0.xpt
-```
-
-#### install a network package
-
-uses `install` (`-i`) and `network package` (`-n`)
-
-```sh
-xpt -in hello
-```
-
-#### remove an installed package
-
-uses `remove` (`-r`) and `installed package` (`-p`)
-
-```sh
-xpt -rp hello
+xpt sync
 ```
 
 ## documentation

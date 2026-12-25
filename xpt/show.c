@@ -7,7 +7,7 @@
 
 static void usage(void)
 {
-    fprintf(stderr, "usage: xpt show [-Vfl] [-d destdir] package ...\n");
+    fprintf(stderr, "usage: xpt show [-Vf] [-d destdir] package ...\n");
 }
 
 int cmd_show(int argc, char **argv)
